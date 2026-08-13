@@ -1,0 +1,37 @@
+package com.blossom.controller;
+
+import com.blossom.dao.EventoDAO;
+import com.blossom.model.Evento;
+
+import jakarta.inject.Inject;
+import jakarta.servlet.RequestDispatcher;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+import java.io.IOException;
+import java.sql.SQLException;
+import java.util.List;
+
+/* Controlador que maneja la URL de eventos y novedades. */
+@WebServlet("/eventos")
+public class EventosServlet extends HttpServlet {
+
+    @Inject
+    private EventoDAO eventoDAO;
+
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        try {
+            List<Evento> eventos = eventoDAO.listarTodos();
+            request.setAttribute("eventos", eventos);
+        } catch (SQLException e) {
+            request.setAttribute("errorEventos", "No se pudieron cargar los eventos en este momento.");
+        }
+        RequestDispatcher rd = request.getRequestDispatcher("/WEB-INF/views/eventos.jsp");
+        rd.forward(request, response);
+    }
+}

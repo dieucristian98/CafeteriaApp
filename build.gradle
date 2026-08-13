@@ -1,0 +1,37 @@
+plugins {
+    id 'war'
+}
+
+group = 'com.blossom'
+version = '1.0-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // API de Jakarta EE 10 (la implementación la aporta Payara Server en runtime)
+    compileOnly 'jakarta.platform:jakarta.jakartaee-api:10.0.0'
+    // Driver JDBC de PostgreSQL, empaquetado dentro del WAR (se usa directamente en el código para crear el DataSource, por eso necesita estar también en classpath de compilación).
+    implementation 'org.postgresql:postgresql:42.7.4'
+    // JSTL, empaquetado dentro del WAR para no depender de lo que traiga el servidor
+    implementation 'jakarta.servlet.jsp.jstl:jakarta.servlet.jsp.jstl-api:3.0.0'
+    runtimeOnly 'org.glassfish.web:jakarta.servlet.jsp.jstl:3.0.1'
+    testImplementation platform('org.junit:junit-bom:6.0.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+war {
+    archiveFileName = 'ROOT.war'
+}

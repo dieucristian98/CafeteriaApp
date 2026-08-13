@@ -1,0 +1,68 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: blossom-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: blossom
+      POSTGRES_USER: blossom
+      POSTGRES_PASSWORD: blossom
+    volumes:
+      - blossom-db-data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U blossom -d blossom"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: blossom-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: blossom
+      DB_USER: blossom
+      DB_PASSWORD: blossom
+    ports:
+      - "8080:8080"
+      - "4848:4848"
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: blossom-pgadmin
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@blossomcafeteria.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+    user: root
+    entrypoint: >
+      /bin/sh -c "
+      cp -f /pgadmin4/pgpass-source /var/lib/pgadmin/pgpass;
+      chmod 600 /var/lib/pgadmin/pgpass;
+      chown pgadmin:pgadmin /var/lib/pgadmin/pgpass;
+      /entrypoint.sh
+      "
+    ports:
+      - "5050:80"
+    volumes:
+      - blossom-pgadmin-data:/var/lib/pgadmin
+      - ./db/pgadmin-servers.json:/pgadmin4/servers.json:ro
+      - ./db/pgpass:/pgadmin4/pgpass-source:ro
+
+volumes:
+  blossom-db-data:
+  blossom-pgadmin-data:

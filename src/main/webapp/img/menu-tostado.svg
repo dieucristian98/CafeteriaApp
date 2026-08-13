@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" role="img" aria-label="Tostado casero">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7d4b28"/>
+      <stop offset="100%" stop-color="#d9a066"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="440" fill="url(#g1)"/>
+  <circle cx="524.8" cy="96.8" r="123.20000000000002" fill="#ffffff" opacity="0.12"/>
+  <circle cx="89.60000000000001" cy="374.0" r="96.8" fill="#3a2a22" opacity="0.10"/>
+  <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle"
+        font-family="Georgia, serif" font-size="39.6" fill="#ffffff" opacity="0.95">Tostado casero</text>
+</svg>
