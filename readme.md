@@ -118,6 +118,3 @@ Blossom-cafeteria/
         ├── js/main.js
         └── img/
 ```
-
-# CafeteriaApp
-# CafeteriaApp
