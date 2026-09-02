@@ -33,6 +33,9 @@ services:
       DB_NAME: blossom
       DB_USER: blossom
       DB_PASSWORD: blossom
+      UPLOAD_DIR: /opt/payara/uploads
+    volumes:
+      - blossom-uploads:/opt/payara/uploads
     ports:
       - "8080:8080"
       - "4848:4848"
@@ -66,3 +69,4 @@ services:
 volumes:
   blossom-db-data:
   blossom-pgadmin-data:
+  blossom-uploads:
