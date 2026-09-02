@@ -54,13 +54,13 @@
     </div>
 
     <div class="container footer-bottom">
-        <p>© <%= java.time.Year.now() %> Blossom Cafetería · Bahía Blanca, Argentina</p>
+        <p>© <%= java.time.Year.now() %> Blossom Cafetería · Bahía Blanca, Argentina
+            · <a href="<%= request.getContextPath() %>/admin">Panel administrativo</a></p>
     </div>
 </footer>
 
 <button id="btn-volver-arriba" class="btn-volver-arriba" aria-label="Volver al inicio de la página">↑</button>
 
-<!-- Popup de promociones -->
 <div id="popup-promo" class="popup-overlay" hidden>
     <div class="popup-caja" role="dialog" aria-modal="true" aria-labelledby="popup-titulo">
         <button id="popup-cerrar" class="popup-cerrar" aria-label="Cerrar aviso de promoción">×</button>

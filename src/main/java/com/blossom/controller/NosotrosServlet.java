@@ -9,7 +9,7 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 
-/* Controlador que maneja la URL de nosotros (acerca de la cafeteria). */
+// Controlador que maneja la URL de nosotros.
 @WebServlet("/nosotros")
 public class NosotrosServlet extends HttpServlet {
 

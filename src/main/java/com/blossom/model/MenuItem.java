@@ -9,6 +9,24 @@ public class MenuItem {
   private String descripcion;
   private BigDecimal precio;
   private String imagen;
+  private Integer categoriaId;
+  private String categoriaNombre;
+
+  public Integer getCategoriaId() {
+    return categoriaId;
+  }
+
+  public void setCategoriaId(Integer categoriaId) {
+    this.categoriaId = categoriaId;
+  }
+
+  public String getCategoriaNombre() {
+    return categoriaNombre;
+  }
+
+  public void setCategoriaNombre(String categoriaNombre) {
+    this.categoriaNombre = categoriaNombre;
+  }
 
   public Integer getId() {
     return id;

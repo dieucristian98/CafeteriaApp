@@ -9,7 +9,7 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 
-/* Controlador que maneja la URL de contactos y reseras. */
+// Controlador que maneja la URL de contactos y reseras.
 @WebServlet("/contacto")
 public class ContactoServlet extends HttpServlet {
 

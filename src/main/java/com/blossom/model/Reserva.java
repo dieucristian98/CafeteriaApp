@@ -11,8 +11,26 @@ public class Reserva {
   private LocalDate fecha;
   private int personas;
   private String mensaje;
+  private String estado;
+  private java.time.LocalDateTime creadoEn;
 
   public Reserva() {
+  }
+
+  public String getEstado() {
+    return estado;
+  }
+
+  public void setEstado(String estado) {
+    this.estado = estado;
+  }
+
+  public java.time.LocalDateTime getCreadoEn() {
+    return creadoEn;
+  }
+
+  public void setCreadoEn(java.time.LocalDateTime creadoEn) {
+    this.creadoEn = creadoEn;
   }
 
   public Integer getId() {

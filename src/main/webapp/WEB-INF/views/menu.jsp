@@ -37,12 +37,15 @@
                     <div class="grilla-menu">
                         <c:forEach var="item" items="${categoria.value}">
                             <article class="tarjeta-menu rollover-item">
-                                <img src="<c:out value='${pageContext.request.contextPath}/img/${item.imagen}'/>" alt="${item.nombre}">
-                                <div class="tarjeta-menu-info">
-                                    <h3>${item.nombre}</h3>
-                                    <p>${item.descripcion}</p>
-                                    <p class="precio"><fmt:formatNumber value="${item.precio}" type="currency" currencySymbol="$"/></p>
-                                </div>
+                                <a href="<%= request.getContextPath() %>/menu/${item.id}" class="tarjeta-menu-link">
+                                    <img src="<c:out value='${pageContext.request.contextPath}/${item.imagen}'/>" alt="${item.nombre}">
+                                    <div class="tarjeta-menu-info">
+                                        <h3>${item.nombre}</h3>
+                                        <p>${item.descripcion}</p>
+                                        <p class="precio"><fmt:formatNumber value="${item.precio}" type="currency" currencySymbol="$"/></p>
+                                        <span class="ver-detalle">Ver detalle →</span>
+                                    </div>
+                                </a>
                             </article>
                         </c:forEach>
                     </div>

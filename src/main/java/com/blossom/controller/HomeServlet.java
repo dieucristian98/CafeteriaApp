@@ -9,7 +9,7 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 
-/* Controlador que maneja la URL de inicio/home */
+// Controlador que maneja la URL de inicio/home
 @WebServlet("")
 public class HomeServlet extends HttpServlet {
 

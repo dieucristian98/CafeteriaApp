@@ -9,7 +9,7 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 
-/* Controlador que maneja la URL de galeria. */
+// Controlador que maneja la URL de galeria.
 @WebServlet("/galeria")
 public class GaleriaServlet extends HttpServlet {
 

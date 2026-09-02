@@ -15,7 +15,7 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
 
-/* Controlador que maneja la URL de eventos y novedades. */
+// Controlador que maneja la URL de eventos y novedades.
 @WebServlet("/eventos")
 public class EventosServlet extends HttpServlet {
 

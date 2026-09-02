@@ -25,12 +25,15 @@
                 <div class="lista-eventos">
                     <c:forEach var="evento" items="${eventos}">
                         <article class="tarjeta-evento">
-                            <img src="<c:out value='${pageContext.request.contextPath}/img/${evento.imagen}'/>" alt="${evento.titulo}">
-                            <div class="tarjeta-evento-info">
-                                <p class="evento-fecha"><fmt:formatDate value="${evento.fecha}" pattern="dd 'de' MMMM"/></p>
-                                <h2>${evento.titulo}</h2>
-                                <p>${evento.descripcion}</p>
-                            </div>
+                            <a href="<%= request.getContextPath() %>/eventos/${evento.id}" class="tarjeta-evento-link">
+                                <img src="<c:out value='${pageContext.request.contextPath}/${evento.imagen}'/>" alt="${evento.titulo}">
+                                <div class="tarjeta-evento-info">
+                                    <p class="evento-fecha"><fmt:formatDate value="${evento.fecha}" pattern="dd 'de' MMMM"/></p>
+                                    <h2>${evento.titulo}</h2>
+                                    <p>${evento.descripcion}</p>
+                                    <span class="ver-detalle">Ver detalle →</span>
+                                </div>
+                            </a>
                         </article>
                     </c:forEach>
                 </div>
