@@ -80,7 +80,7 @@ public class AdminEventosServlet extends HttpServlet {
         response.sendRedirect(request.getContextPath() + "/admin/eventos");
     }
 
-    private void guardarEvento(HttpServletRequest request) throws SQLException, IOException {
+    private void guardarEvento(HttpServletRequest request) throws SQLException, IOException, ServletException {
         String idParam = request.getParameter("id");
         Evento evento = new Evento();
         if (idParam != null && !idParam.isBlank()) {
