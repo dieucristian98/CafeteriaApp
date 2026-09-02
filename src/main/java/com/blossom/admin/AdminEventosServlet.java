@@ -73,7 +73,7 @@ public class AdminEventosServlet extends HttpServlet {
             } else if ("guardar".equals(accion)) {
                 guardarEvento(request);
             }
-        } catch (SQLException | NumberFormatException | IllegalArgumentException e) {
+        } catch (SQLException | IllegalArgumentException e) {
             request.getSession().setAttribute("flashError", "No se pudo guardar el evento. Revisá los datos.");
         }
 

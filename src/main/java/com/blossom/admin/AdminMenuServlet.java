@@ -89,7 +89,7 @@ public class AdminMenuServlet extends HttpServlet {
         response.sendRedirect(request.getContextPath() + "/admin/menu");
     }
 
-    private void guardarItem(HttpServletRequest request) throws SQLException, IOException {
+    private void guardarItem(HttpServletRequest request) throws SQLException, IOException, ServletException {
         String idParam = request.getParameter("id");
         MenuItem item = new MenuItem();
         if (idParam != null && !idParam.isBlank()) {
