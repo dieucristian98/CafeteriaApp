@@ -1,6 +1,6 @@
 <%@ page pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<% request.setAttribute("tituloPagina", empty item ? "Nuevo producto" : "Editar producto"); %>
+<% request.setAttribute("tituloPagina", request.getAttribute("item") == null ? "Nuevo producto" : "Editar producto"); %>
 <%@ include file="header.jsp" %>
 
 <p class="breadcrumb"><a href="<%= request.getContextPath() %>/admin/menu">Menú</a> / ${empty item ? "Nuevo" : "Editar"}</p>

@@ -1,7 +1,7 @@
 <%@ page pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
-<% request.setAttribute("tituloPagina", empty evento ? "Nuevo evento" : "Editar evento"); %>
+<% request.setAttribute("tituloPagina", request.getAttribute("evento") == null ? "Nuevo evento" : "Editar evento"); %>
 <%@ include file="header.jsp" %>
 
 <p class="breadcrumb"><a href="<%= request.getContextPath() %>/admin/eventos">Eventos</a> / ${empty evento ? "Nuevo" : "Editar"}</p>
