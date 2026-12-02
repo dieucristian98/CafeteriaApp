@@ -32,9 +32,7 @@ public class AdminDashboardServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         try {
-            long pendientes = reservaDAO.listarTodas().stream()
-                    .filter(r -> "pendiente".equals(r.getEstado())).count();
-            request.setAttribute("totalReservasPendientes", pendientes);
+            request.setAttribute("totalReservasProximas", reservaDAO.contarProximasConfirmadas());
             request.setAttribute("totalSuscriptores", suscriptorDAO.listarTodos().size());
             request.setAttribute("totalMenuItems", menuDAO.listarTodos().size());
             request.setAttribute("totalEventos", eventoDAO.listarTodos().size());

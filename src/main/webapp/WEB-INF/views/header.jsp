@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="<%= ctx %>/css/style.css">
     <meta property="og:title" content="Blossom Cafetería">
     <meta property="og:description" content="Café de especialidad, desayunos y meriendas en Bahía Blanca.">
-    <meta property="og:image" content="<%= ctx %>/img/hero.svg">
+    <meta property="og:image" content="<%= ctx %>/img/hero.webp">
     <meta property="og:type" content="website">
 </head>
 <body>
@@ -24,9 +24,12 @@
 
 <header class="site-header">
     <div class="container header-inner">
-        <a class="logo" href="<%= ctx %>/">
-            <img src="<%= ctx %>/img/logo.svg" alt="Logo de Blossom Cafetería" width="40" height="40">
-            <span>Blossom</span>
+        <a class="logo logo-principal" href="<%= ctx %>/" aria-label="Blossom Cafetería, ir al inicio">
+            <img src="<%= ctx %>/img/logo.svg" alt="" width="68" height="68">
+            <span class="logo-texto">
+                <strong>Blossom</strong>
+                <small>Cafetería · Bahía Blanca</small>
+            </span>
         </a>
 
         <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="nav-principal">
@@ -40,7 +43,7 @@
                 <li><a href="<%= ctx %>/menu"     class="<%= uri.endsWith("/menu") ? "activo" : "" %>">Menú</a></li>
                 <li><a href="<%= ctx %>/galeria"  class="<%= uri.endsWith("/galeria") ? "activo" : "" %>">Galería</a></li>
                 <li><a href="<%= ctx %>/eventos"  class="<%= uri.endsWith("/eventos") ? "activo" : "" %>">Eventos</a></li>
-                <li><a href="<%= ctx %>/contacto" class="boton-nav <%= uri.endsWith("/contacto") ? "activo" : "" %>">Contacto</a></li>
+                <li><a href="<%= ctx %>/contacto" class="boton-nav <%= uri.endsWith("/contacto") ? "activo" : "" %>">Reservar mesa</a></li>
             </ul>
         </nav>
     </div>

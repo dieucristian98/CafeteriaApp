@@ -38,6 +38,7 @@ public class MenuDetalleServlet extends HttpServlet {
                 return;
             }
             request.setAttribute("item", item);
+            request.setAttribute("relacionados", menuDAO.listarRelacionados(item.getCategoriaId(), item.getId(), 3));
         } catch (SQLException e) {
             request.setAttribute("errorMenu", "No se pudo cargar el producto en este momento.");
         }

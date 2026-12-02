@@ -11,6 +11,13 @@
         <h1>Menú digital</h1>
         <p class="seccion-lead">Nuestra carta organizada por categorías. Pasá el mouse sobre cada producto para verlo mejor.</p>
 
+        <div class="menu-collage" aria-hidden="true">
+            <img src="<%= request.getContextPath() %>/img/banner-cafes.webp" alt="" loading="lazy">
+            <img src="<%= request.getContextPath() %>/img/menu-red-velvet.webp" alt="" loading="lazy">
+            <img src="<%= request.getContextPath() %>/img/menu-tostada-palta.webp" alt="" loading="lazy">
+            <img src="<%= request.getContextPath() %>/img/menu-roll-canela.webp" alt="" loading="lazy">
+        </div>
+
         <c:if test="${not empty menuPorCategoria}">
             <nav class="menu-indice" aria-label="Categorías del menú">
                 <c:forEach var="categoria" items="${menuPorCategoria}">
@@ -33,12 +40,27 @@
         <c:forEach var="categoria" items="${menuPorCategoria}">
             <section id="cat-${fn:replace(categoria.key, ' ', '-')}" class="seccion menu-categoria">
                 <div class="container">
-                    <h2>${categoria.key}</h2>
+                    <c:choose>
+                        <c:when test="${categoria.key == 'Cafés'}"><c:set var="banner" value="banner-cafes.webp"/></c:when>
+                        <c:when test="${categoria.key == 'Desayunos'}"><c:set var="banner" value="banner-desayunos.webp"/></c:when>
+                        <c:when test="${categoria.key == 'Meriendas'}"><c:set var="banner" value="banner-meriendas.webp"/></c:when>
+                        <c:when test="${categoria.key == 'Postres'}"><c:set var="banner" value="banner-postres.webp"/></c:when>
+                        <c:otherwise><c:set var="banner" value=""/></c:otherwise>
+                    </c:choose>
+                    <c:choose>
+                        <c:when test="${not empty banner}">
+                            <div class="categoria-banner">
+                                <img src="<%= request.getContextPath() %>/img/${banner}" alt="" loading="lazy">
+                                <h2>${categoria.key}</h2>
+                            </div>
+                        </c:when>
+                        <c:otherwise><h2>${categoria.key}</h2></c:otherwise>
+                    </c:choose>
                     <div class="grilla-menu">
                         <c:forEach var="item" items="${categoria.value}">
                             <article class="tarjeta-menu rollover-item">
                                 <a href="<%= request.getContextPath() %>/menu/${item.id}" class="tarjeta-menu-link">
-                                    <img src="<c:out value='${pageContext.request.contextPath}/${item.imagen}'/>" alt="${item.nombre}">
+                                    <img src="<c:out value='${pageContext.request.contextPath}/${item.imagen}'/>" alt="${item.nombre}" loading="lazy">
                                     <div class="tarjeta-menu-info">
                                         <h3>${item.nombre}</h3>
                                         <p>${item.descripcion}</p>

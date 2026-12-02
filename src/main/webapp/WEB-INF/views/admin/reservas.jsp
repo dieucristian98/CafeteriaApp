@@ -4,7 +4,7 @@
 <%@ include file="header.jsp" %>
 
 <h1>Reservas y consultas</h1>
-<p class="seccion-lead">Marcá cada reserva como confirmada o cancelada, o eliminala si ya no corresponde.</p>
+<p class="seccion-lead">Las reservas se confirman solas si hay lugar. Si cancelás una, el horario se libera de inmediato en la agenda pública.</p>
 
 <c:if test="${not empty error}"><p class="mensaje-error">${error}</p></c:if>
 <c:if test="${not empty sessionScope.flashError}">
@@ -21,9 +21,10 @@
             <table class="admin-tabla">
                 <thead>
                 <tr>
+                    <th>Código</th>
                     <th>Nombre</th>
                     <th>Contacto</th>
-                    <th>Fecha</th>
+                    <th>Fecha y hora</th>
                     <th>Personas</th>
                     <th>Mensaje</th>
                     <th>Estado</th>
@@ -33,9 +34,10 @@
                 <tbody>
                 <c:forEach var="r" items="${reservas}">
                     <tr>
+                        <td><code>${r.codigo}</code></td>
                         <td>${r.nombre}</td>
                         <td>${r.email}<c:if test="${not empty r.telefono}"><br>${r.telefono}</c:if></td>
-                        <td>${r.fecha}</td>
+                        <td>${r.fecha} · ${r.horaTexto}</td>
                         <td>${r.personas}</td>
                         <td class="admin-celda-mensaje">${r.mensaje}</td>
                         <td><span class="badge-estado badge-${r.estado}">${r.estado}</span></td>

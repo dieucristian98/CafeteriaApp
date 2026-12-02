@@ -1,12 +1,13 @@
 package com.blossom.dto;
 
-/* DTO para parsear (con JSON-B) lo que manda el formulario de contacto/reservas en el body. */
+/* DTO para parsear (con JSON-B) lo que manda el agenda de reservas en el body. */
 public class ReservaDTO {
 
   private String nombre;
   private String email;
   private String telefono;
   private String fecha;
+  private String hora;
   private int personas;
   private String mensaje;
 
@@ -40,6 +41,14 @@ public class ReservaDTO {
 
   public void setFecha(String fecha) {
     this.fecha = fecha;
+  }
+
+  public String getHora() {
+    return hora;
+  }
+
+  public void setHora(String hora) {
+    this.hora = hora;
   }
 
   public int getPersonas() {

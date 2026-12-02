@@ -39,6 +39,27 @@
                 </div>
             </div>
         </section>
+        <c:if test="${not empty relacionados}">
+            <section class="seccion relacionados">
+                <div class="container">
+                    <h2>También te puede gustar</h2>
+                    <div class="grilla-menu">
+                        <c:forEach var="rel" items="${relacionados}">
+                            <article class="tarjeta-menu rollover-item">
+                                <a href="<%= request.getContextPath() %>/menu/${rel.id}" class="tarjeta-menu-link">
+                                    <img src="<c:out value='${pageContext.request.contextPath}/${rel.imagen}'/>" alt="${rel.nombre}" loading="lazy">
+                                    <div class="tarjeta-menu-info">
+                                        <h3>${rel.nombre}</h3>
+                                        <p class="precio"><fmt:formatNumber value="${rel.precio}" type="currency" currencySymbol="$"/></p>
+                                        <span class="ver-detalle">Ver detalle →</span>
+                                    </div>
+                                </a>
+                            </article>
+                        </c:forEach>
+                    </div>
+                </div>
+            </section>
+        </c:if>
     </c:otherwise>
 </c:choose>
 

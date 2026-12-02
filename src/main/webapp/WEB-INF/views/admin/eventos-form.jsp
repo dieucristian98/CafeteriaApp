@@ -19,6 +19,14 @@
     <input type="date" id="fecha" name="fecha" required
            value="<c:if test="${not empty evento}"><fmt:formatDate value="${evento.fecha}" pattern="yyyy-MM-dd"/></c:if>">
 
+    <label for="hora">Hora de inicio *</label>
+    <input type="time" id="hora" name="hora" required
+           value="<c:choose><c:when test="${not empty evento}">${evento.horaTexto}</c:when><c:otherwise>18:00</c:otherwise></c:choose>">
+
+    <label for="cupos">Cupos (lugares disponibles) *</label>
+    <input type="number" id="cupos" name="cupos" required min="0" max="500"
+           value="<c:choose><c:when test="${not empty evento}">${evento.cupos}</c:when><c:otherwise>20</c:otherwise></c:choose>">
+
     <label for="descripcion">Descripción</label>
     <textarea id="descripcion" name="descripcion" rows="4">${evento.descripcion}</textarea>
 

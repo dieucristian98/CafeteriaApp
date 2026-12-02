@@ -14,6 +14,9 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
+import java.util.stream.Collectors;
+import java.time.LocalDate;
+import com.blossom.util.AgendaConfig;
 
 // Controlador que maneja la URL de eventos y novedades.
 @WebServlet("/eventos")
@@ -26,8 +29,12 @@ public class EventosServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         try {
-            List<Evento> eventos = eventoDAO.listarTodos();
-            request.setAttribute("eventos", eventos);
+            /* La grilla del calendario pide sus eventos por la API; acá solo se arma el listado de los próximos. */
+            LocalDate hoy = AgendaConfig.hoy();
+            List<Evento> proximos = eventoDAO.listarTodos().stream()
+                    .filter(e -> !e.getFecha().toLocalDate().isBefore(hoy))
+                    .collect(Collectors.toList());
+            request.setAttribute("eventos", proximos);
         } catch (SQLException e) {
             request.setAttribute("errorEventos", "No se pudieron cargar los eventos en este momento.");
         }

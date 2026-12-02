@@ -1,6 +1,7 @@
 package com.blossom.model;
 
 import java.sql.Date;
+import java.sql.Time;
 
 public class Evento {
 
@@ -8,6 +9,10 @@ public class Evento {
   private String titulo;
   private String descripcion;
   private Date fecha;
+  private Time hora;
+  private int cupos;
+  private int ocupados;
+  private int enEspera;
   private String imagen;
 
   public Integer getId() {
@@ -48,5 +53,46 @@ public class Evento {
 
   public void setImagen(String imagen) {
     this.imagen = imagen;
+  }
+
+  public Time getHora() {
+    return hora;
+  }
+
+  public void setHora(Time hora) {
+    this.hora = hora;
+  }
+
+  public int getCupos() {
+    return cupos;
+  }
+
+  public void setCupos(int cupos) {
+    this.cupos = cupos;
+  }
+
+  /* Lugares ya confirmados (suma de los "lugares" de las inscripciones confirmadas). */
+  public int getOcupados() {
+    return ocupados;
+  }
+
+  public void setOcupados(int ocupados) {
+    this.ocupados = ocupados;
+  }
+
+  public int getEnEspera() {
+    return enEspera;
+  }
+
+  public void setEnEspera(int enEspera) {
+    this.enEspera = enEspera;
+  }
+
+  public int getDisponibles() {
+    return Math.max(0, cupos - ocupados);
+  }
+
+  public String getHoraTexto() {
+    return hora != null ? hora.toString().substring(0, 5) : "";
   }
 }

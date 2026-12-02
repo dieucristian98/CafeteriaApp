@@ -22,14 +22,16 @@
     <c:otherwise>
         <div class="admin-tabla-wrap">
             <table class="admin-tabla">
-                <thead><tr><th></th><th>Título</th><th>Fecha</th><th>Acciones</th></tr></thead>
+                <thead><tr><th></th><th>Título</th><th>Fecha y hora</th><th>Cupos</th><th>Acciones</th></tr></thead>
                 <tbody>
                 <c:forEach var="evento" items="${eventos}">
                     <tr>
                         <td><img class="admin-thumb" src="<c:out value='${pageContext.request.contextPath}/${evento.imagen}'/>" alt="${evento.titulo}"></td>
                         <td>${evento.titulo}</td>
-                        <td><fmt:formatDate value="${evento.fecha}" pattern="dd/MM/yyyy"/></td>
+                        <td><fmt:formatDate value="${evento.fecha}" pattern="dd/MM/yyyy"/> · ${evento.horaTexto}</td>
+                        <td>${evento.ocupados} / ${evento.cupos}<c:if test="${evento.enEspera > 0}"><br><small>${evento.enEspera} en espera</small></c:if></td>
                         <td class="admin-acciones">
+                            <a class="boton boton-secundario" href="<%= request.getContextPath() %>/admin/inscripciones?evento=${evento.id}">Inscriptos</a>
                             <a class="boton boton-secundario" href="<%= request.getContextPath() %>/admin/eventos?accion=editar&id=${evento.id}">Editar</a>
                             <form method="post" action="<%= request.getContextPath() %>/admin/eventos"
                                   onsubmit="return confirm('¿Eliminar este evento?');">

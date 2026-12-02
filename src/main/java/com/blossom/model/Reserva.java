@@ -1,6 +1,7 @@
 package com.blossom.model;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 
 public class Reserva {
 
@@ -8,13 +9,36 @@ public class Reserva {
   private String nombre;
   private String email;
   private String telefono;
+  private String codigo;
   private LocalDate fecha;
+  private LocalTime hora;
   private int personas;
   private String mensaje;
   private String estado;
   private java.time.LocalDateTime creadoEn;
 
   public Reserva() {
+  }
+
+  public String getCodigo() {
+    return codigo;
+  }
+
+  public void setCodigo(String codigo) {
+    this.codigo = codigo;
+  }
+
+  public LocalTime getHora() {
+    return hora;
+  }
+
+  public void setHora(LocalTime hora) {
+    this.hora = hora;
+  }
+
+  /* Para mostrar la hora en los JSP como "09:30" (el toString de LocalTime ya lo hace, pero así queda explícito). */
+  public String getHoraTexto() {
+    return hora != null ? hora.toString() : "";
   }
 
   public String getEstado() {

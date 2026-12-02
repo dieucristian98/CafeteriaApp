@@ -94,6 +94,17 @@ sesión.
 | `DB_USER` | Usuario | `blossom` |
 | `DB_PASSWORD` | Contraseña | `blossom` |
 
+## Agenda de reservas y eventos
+
+- **Reservas de mesa** (`/contacto`): calendario con días disponibles / pocos lugares / completos / cerrados y franjas de 1 hora.
+  Cada franja tiene una capacidad de comensales y el alta se hace en una transacción con lock por día (no hay sobreventa).
+  Las reglas (horario, capacidad, anticipación, máximo de personas) están en `util/AgendaConfig.java`.
+- **Eventos** (`/eventos`): grilla mensual/semanal con cupos, inscripción, lista de espera con promoción automática al liberarse lugar.
+- **Mi reserva**: consulta y cancelación con código (`BLS-…` / `EVT-…`) + email.
+- **Panel admin**: cupos y hora en eventos, inscriptos por evento y días cerrados (`/admin/cierres`).
+
+> El esquema de la base cambió (nuevas columnas y tablas). Para recrearla con los datos de ejemplo: `docker compose down -v && docker compose up --build`.
+
 ## Estructura del proyecto
 
 ```

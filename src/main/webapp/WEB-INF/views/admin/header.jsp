@@ -18,7 +18,7 @@
 <header class="admin-header">
     <div class="container admin-header-inner">
         <a class="logo" href="<%= ctx %>/admin">
-            <img src="<%= ctx %>/img/logo.svg" alt="Logo de Blossom" width="32" height="32">
+            <img src="<%= ctx %>/img/logo.svg" alt="Logo de Blossom" width="44" height="44">
             <span>Blossom · Admin</span>
         </a>
         <nav class="admin-nav" aria-label="Navegación del panel admin">
@@ -26,6 +26,7 @@
             <a href="<%= ctx %>/admin/menu"          class="<%= uri.endsWith("/admin/menu") ? "activo" : "" %>">Menú</a>
             <a href="<%= ctx %>/admin/eventos"       class="<%= uri.endsWith("/admin/eventos") ? "activo" : "" %>">Eventos</a>
             <a href="<%= ctx %>/admin/reservas"      class="<%= uri.endsWith("/admin/reservas") ? "activo" : "" %>">Reservas</a>
+            <a href="<%= ctx %>/admin/cierres"       class="<%= uri.endsWith("/admin/cierres") ? "activo" : "" %>">Días cerrados</a>
             <a href="<%= ctx %>/admin/suscriptores"  class="<%= uri.endsWith("/admin/suscriptores") ? "activo" : "" %>">Suscriptores</a>
             <a href="<%= ctx %>/" target="_blank" rel="noopener">Ver sitio ↗</a>
             <a href="<%= ctx %>/admin/logout" class="boton-nav">Cerrar sesión</a>

@@ -17,6 +17,7 @@ import jakarta.servlet.http.Part;
 import java.io.IOException;
 import java.sql.Date;
 import java.sql.SQLException;
+import java.sql.Time;
 
 @WebServlet("/admin/eventos")
 @MultipartConfig(maxFileSize = 1024 * 1024 * 5)
@@ -89,6 +90,12 @@ public class AdminEventosServlet extends HttpServlet {
         evento.setTitulo(request.getParameter("titulo"));
         evento.setDescripcion(request.getParameter("descripcion"));
         evento.setFecha(Date.valueOf(request.getParameter("fecha")));
+        evento.setHora(Time.valueOf(request.getParameter("hora") + ":00"));
+        int cupos = Integer.parseInt(request.getParameter("cupos"));
+        if (cupos < 0) {
+            throw new IllegalArgumentException("Los cupos no pueden ser negativos");
+        }
+        evento.setCupos(cupos);
 
         Part imagenPart = request.getPart("imagen");
         String nuevaImagen = FileStorage.guardar(imagenPart);

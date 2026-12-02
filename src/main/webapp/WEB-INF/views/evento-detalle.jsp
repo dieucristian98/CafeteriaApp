@@ -4,6 +4,11 @@
 <%
     Object eventoAttr = request.getAttribute("evento");
     request.setAttribute("tituloPagina", eventoAttr != null ? ((com.blossom.model.Evento) eventoAttr).getTitulo() : "Evento");
+    request.setAttribute("usaAgenda", "1");
+    if (eventoAttr != null) {
+        java.time.LocalDate fechaEv = ((com.blossom.model.Evento) eventoAttr).getFecha().toLocalDate();
+        request.setAttribute("eventoFinalizado", fechaEv.isBefore(com.blossom.util.AgendaConfig.hoy()));
+    }
 %>
 <%@ include file="header.jsp" %>
 
@@ -28,12 +33,29 @@
                     <img src="<c:out value='${pageContext.request.contextPath}/${evento.imagen}'/>" alt="${evento.titulo}">
                 </div>
                 <div>
-                    <p class="evento-fecha"><fmt:formatDate value="${evento.fecha}" pattern="dd 'de' MMMM 'de' yyyy"/></p>
+                    <p class="evento-fecha"><fmt:formatDate value="${evento.fecha}" pattern="EEEE dd 'de' MMMM 'de' yyyy"/> · ${evento.horaTexto} hs</p>
                     <h1>${evento.titulo}</h1>
                     <p>${evento.descripcion}</p>
+
+                    <div class="cupos-evento">
+                        <div class="barra-cupo"><span class="barra-cupo-relleno ${evento.disponibles == 0 ? 'cupo-completo' : (evento.disponibles * 4 <= evento.cupos ? 'cupo-pocos' : 'cupo-disponible')}"
+                                                      style="width:${evento.cupos == 0 ? 100 : (evento.ocupados * 100 / evento.cupos)}%"></span></div>
+                        <p class="cupo-texto">
+                            <c:choose>
+                                <c:when test="${eventoFinalizado}">Evento finalizado.</c:when>
+                                <c:when test="${evento.disponibles == 0}">Evento completo. Podés anotarte en la lista de espera<c:if test="${evento.enEspera > 0}"> (hoy hay ${evento.enEspera} en espera)</c:if>.</c:when>
+                                <c:otherwise>${evento.disponibles} de ${evento.cupos} lugares disponibles.</c:otherwise>
+                            </c:choose>
+                        </p>
+                    </div>
+
+                    <div id="inscripcion-detalle" class="inscripcion-detalle"
+                         data-evento-id="${evento.id}" data-disponibles="${evento.disponibles}" data-finalizado="${eventoFinalizado}">
+                        <h2>${eventoFinalizado ? '' : (evento.disponibles == 0 ? 'Anotate en la lista de espera' : 'Reservá tu lugar')}</h2>
+                    </div>
+
                     <div class="hero-acciones">
-                        <a class="boton" href="<%= request.getContextPath() %>/contacto">Reservar mi lugar</a>
-                        <a class="boton boton-secundario" href="<%= request.getContextPath() %>/eventos">← Volver a eventos</a>
+                        <a class="boton boton-secundario" href="<%= request.getContextPath() %>/eventos">← Volver a la agenda</a>
                     </div>
                 </div>
             </div>

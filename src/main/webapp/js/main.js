@@ -26,6 +26,16 @@
         });
     }
 
+    /* El header se achica un poco al hacer scroll, así el logo grande no le quita lugar al contenido. */
+    var header = document.querySelector('.site-header');
+    if (header) {
+        var ajustarHeader = function () {
+            header.classList.toggle('compacto', window.scrollY > 60);
+        };
+        ajustarHeader();
+        window.addEventListener('scroll', ajustarHeader, {passive: true});
+    }
+
     /* El natrón para volver hacia arriba. */
     var btnArriba = document.getElementById('btn-volver-arriba');
     if (btnArriba) {
@@ -85,68 +95,22 @@
         return {status: respuesta.status, datos: datos};
     }
 
-    /* Formulario de contacto/reservas. */
-    var formContacto = document.getElementById('form-contacto');
-    if (formContacto) {
-        var msgContacto = document.getElementById('contacto-mensaje');
-
-        formContacto.addEventListener('submit', function (e) {
-            e.preventDefault();
-
-            var nombre = formContacto.nombre.value.trim();
-            var email = formContacto.email.value.trim();
-            var fecha = formContacto.fecha.value;
-            var personas = parseInt(formContacto.personas.value, 10);
-
-            if (nombre.length < 2) {
-                mostrarMensaje(msgContacto, 'Ingresá tu nombre completo.', false);
-                formContacto.nombre.focus();
-                return;
+    /* Helpers compartidos con js/agenda.js (reservas y calendario de eventos). */
+    window.Blossom = {
+        CTX: CTX,
+        EMAIL_REGEX: EMAIL_REGEX,
+        mostrarMensaje: mostrarMensaje,
+        enviarJSON: enviarJSON,
+        obtenerJSON: async function (url) {
+            var respuesta = await fetch(CTX + url, {headers: {'Accept': 'application/json'}});
+            var datos = null;
+            try {
+                datos = await respuesta.json();
+            } catch (e) {
             }
-            if (!EMAIL_REGEX.test(email)) {
-                mostrarMensaje(msgContacto, 'Ingresá un email válido.', false);
-                formContacto.email.focus();
-                return;
-            }
-            if (!fecha) {
-                mostrarMensaje(msgContacto, 'Elegí una fecha para tu reserva.', false);
-                formContacto.fecha.focus();
-                return;
-            }
-            var hoy = new Date();
-            hoy.setHours(0, 0, 0, 0);
-            if (new Date(fecha + 'T00:00:00') < hoy) {
-                mostrarMensaje(msgContacto, 'La fecha no puede ser anterior a hoy.', false);
-                formContacto.fecha.focus();
-                return;
-            }
-            if (!personas || personas < 1) {
-                mostrarMensaje(msgContacto, 'Indicá la cantidad de personas.', false);
-                formContacto.personas.focus();
-                return;
-            }
-
-            mostrarMensaje(msgContacto, 'Enviando...', true);
-
-            enviarJSON('/api/contacto', {
-                nombre: nombre,
-                email: email,
-                telefono: formContacto.telefono.value.trim(),
-                fecha: fecha,
-                personas: personas,
-                mensaje: formContacto.mensaje.value.trim()
-            }).then(function (resultado) {
-                if (resultado.datos && resultado.datos.ok) {
-                    mostrarMensaje(msgContacto, resultado.datos.mensaje, true);
-                    formContacto.reset();
-                } else {
-                    mostrarMensaje(msgContacto, (resultado.datos && resultado.datos.mensaje) || 'No pudimos enviar tu consulta.', false);
-                }
-            }).catch(function () {
-                mostrarMensaje(msgContacto, 'Error de conexión. Intentá nuevamente.', false);
-            });
-        });
-    }
+            return {status: respuesta.status, datos: datos};
+        }
+    };
 
     /* Formulario de newsletter. */
     var formNewsletter = document.getElementById('form-newsletter');

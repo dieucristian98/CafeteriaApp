@@ -63,6 +63,26 @@ public class MenuDAO {
         return null;
     }
 
+    /* Otros productos de la misma categoría, para la sección "También te puede gustar" del detalle. */
+    public List<MenuItem> listarRelacionados(int categoriaId, int excluirId, int limite) throws SQLException {
+        String sql = "SELECT i.id, i.nombre, i.descripcion, i.precio, i.imagen, i.categoria_id, c.nombre AS categoria "
+                + "FROM menu_items i JOIN menu_categorias c ON c.id = i.categoria_id "
+                + "WHERE i.categoria_id = ? AND i.id <> ? ORDER BY i.orden, i.id LIMIT ?";
+        List<MenuItem> lista = new ArrayList<>();
+        try (Connection con = dataSource.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, categoriaId);
+            ps.setInt(2, excluirId);
+            ps.setInt(3, limite);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    lista.add(mapearItem(rs, true));
+                }
+            }
+        }
+        return lista;
+    }
+
     public List<MenuItem> listarTodos() throws SQLException {
         String sql = "SELECT i.id, i.nombre, i.descripcion, i.precio, i.imagen, i.categoria_id, c.nombre AS categoria "
                 + "FROM menu_items i JOIN menu_categorias c ON c.id = i.categoria_id "

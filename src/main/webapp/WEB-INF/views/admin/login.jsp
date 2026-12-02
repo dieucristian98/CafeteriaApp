@@ -14,7 +14,7 @@
 <main class="admin-login">
     <div class="admin-login-caja">
         <a class="logo" href="<%= request.getContextPath() %>/">
-            <img src="<%= request.getContextPath() %>/img/logo.svg" alt="Logo de Blossom" width="40" height="40">
+            <img src="<%= request.getContextPath() %>/img/logo.svg" alt="Logo de Blossom" width="96" height="96">
             <span>Blossom</span>
         </a>
         <h1>Panel administrativo</h1>

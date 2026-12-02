@@ -4,9 +4,12 @@
     <div class="container footer-grid">
 
         <div class="footer-col">
-            <a class="logo" href="<%= request.getContextPath() %>/">
-                <img src="<%= request.getContextPath() %>/img/logo.svg" alt="Logo de Blossom" width="36" height="36">
-                <span>Blossom</span>
+            <a class="logo logo-principal logo-footer" href="<%= request.getContextPath() %>/" aria-label="Blossom Cafetería, ir al inicio">
+                <img src="<%= request.getContextPath() %>/img/logo.svg" alt="" width="84" height="84">
+                <span class="logo-texto">
+                    <strong>Blossom</strong>
+                    <small>Cafetería · Bahía Blanca</small>
+                </span>
             </a>
             <p>Café de especialidad, desayunos y meriendas caseras en Bahía Blanca.</p>
         </div>
@@ -64,7 +67,7 @@
 <div id="popup-promo" class="popup-overlay" hidden>
     <div class="popup-caja" role="dialog" aria-modal="true" aria-labelledby="popup-titulo">
         <button id="popup-cerrar" class="popup-cerrar" aria-label="Cerrar aviso de promoción">×</button>
-        <img src="<%= request.getContextPath() %>/img/promo.svg" alt="" width="64" height="64">
+        <img src="<%= request.getContextPath() %>/img/logo.svg" alt="" width="72" height="72">
         <h3 id="popup-titulo">¡Café de bienvenida! ☕</h3>
         <p>Mostrá esta pantalla en el local y te invitamos un café con tu desayuno.</p>
         <a class="boton" href="<%= request.getContextPath() %>/contacto">Quiero reservar</a>
@@ -72,5 +75,8 @@
 </div>
 
 <script src="<%= request.getContextPath() %>/js/main.js"></script>
+<% if (request.getAttribute("usaAgenda") != null) { %>
+<script src="<%= request.getContextPath() %>/js/agenda.js"></script>
+<% } %>
 </body>
 </html>

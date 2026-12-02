@@ -19,10 +19,12 @@
             <div class="hero-acciones">
                 <a class="boton" href="<%= request.getContextPath() %>/menu">Ver el menú</a>
                 <a class="boton boton-secundario" href="<%= request.getContextPath() %>/contacto">Reservar una mesa</a>
+                <a class="boton boton-secundario" href="<%= request.getContextPath() %>/eventos">Ver eventos</a>
             </div>
         </div>
         <div class="hero-imagen">
             <img src="<%= request.getContextPath() %>/img/hero.webp" alt="Interior cálido de la cafetería Blossom con mesas de madera y luz natural">
+            <img class="hero-sello" src="<%= request.getContextPath() %>/img/logo-sello.svg" alt="Sello de Blossom Cafetería, Bahía Blanca" width="170" height="170">
         </div>
     </div>
 </section>

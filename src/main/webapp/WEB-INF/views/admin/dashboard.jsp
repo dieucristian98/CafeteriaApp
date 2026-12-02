@@ -12,8 +12,8 @@
 
 <div class="admin-tarjetas">
     <a class="admin-tarjeta" href="<%= request.getContextPath() %>/admin/reservas">
-        <span class="admin-tarjeta-numero">${totalReservasPendientes}</span>
-        <span>Reservas pendientes</span>
+        <span class="admin-tarjeta-numero">${totalReservasProximas}</span>
+        <span>Reservas de mesa próximas</span>
     </a>
     <a class="admin-tarjeta" href="<%= request.getContextPath() %>/admin/suscriptores">
         <span class="admin-tarjeta-numero">${totalSuscriptores}</span>
