@@ -6,7 +6,6 @@ import com.blossom.model.Evento;
 import com.blossom.model.Inscripcion;
 import com.blossom.util.AgendaException;
 
-import jakarta.inject.Inject;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -24,10 +23,8 @@ public class AdminInscripcionesServlet extends HttpServlet {
 
     private static final Set<String> ESTADOS_VALIDOS = Set.of(Inscripcion.CONFIRMADA, Inscripcion.ESPERA, Inscripcion.CANCELADA);
 
-    @Inject
-    private InscripcionDAO inscripcionDAO;
-    @Inject
-    private EventoDAO eventoDAO;
+    private final InscripcionDAO inscripcionDAO = new InscripcionDAO();
+    private final EventoDAO eventoDAO = new EventoDAO();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)

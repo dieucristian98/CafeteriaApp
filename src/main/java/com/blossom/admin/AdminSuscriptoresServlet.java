@@ -2,7 +2,6 @@ package com.blossom.admin;
 
 import com.blossom.dao.SuscriptorDAO;
 
-import jakarta.inject.Inject;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -16,8 +15,7 @@ import java.sql.SQLException;
 @WebServlet("/admin/suscriptores")
 public class AdminSuscriptoresServlet extends HttpServlet {
 
-    @Inject
-    private SuscriptorDAO suscriptorDAO;
+    private final SuscriptorDAO suscriptorDAO = new SuscriptorDAO();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)

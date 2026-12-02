@@ -4,7 +4,6 @@ import com.blossom.dao.MenuDAO;
 import com.blossom.model.MenuItem;
 import com.blossom.util.FileStorage;
 
-import jakarta.inject.Inject;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;
@@ -30,8 +29,7 @@ import java.sql.SQLException;
 @MultipartConfig(maxFileSize = 1024 * 1024 * 5) // 5 MB por imagen
 public class AdminMenuServlet extends HttpServlet {
 
-    @Inject
-    private MenuDAO menuDAO;
+    private final MenuDAO menuDAO = new MenuDAO();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)

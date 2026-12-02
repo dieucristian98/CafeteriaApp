@@ -33,12 +33,11 @@ services:
       DB_NAME: blossom
       DB_USER: blossom
       DB_PASSWORD: blossom
-      UPLOAD_DIR: /opt/payara/uploads
+      UPLOAD_DIR: /app/uploads
     volumes:
-      - blossom-uploads:/opt/payara/uploads
+      - blossom-uploads:/app/uploads
     ports:
       - "8080:8080"
-      - "4848:4848"
 
   pgadmin:
     image: dpage/pgadmin4:latest

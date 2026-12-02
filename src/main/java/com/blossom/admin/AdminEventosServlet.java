@@ -4,7 +4,6 @@ import com.blossom.dao.EventoDAO;
 import com.blossom.model.Evento;
 import com.blossom.util.FileStorage;
 
-import jakarta.inject.Inject;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;
@@ -23,8 +22,7 @@ import java.sql.Time;
 @MultipartConfig(maxFileSize = 1024 * 1024 * 5)
 public class AdminEventosServlet extends HttpServlet {
 
-    @Inject
-    private EventoDAO eventoDAO;
+    private final EventoDAO eventoDAO = new EventoDAO();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)

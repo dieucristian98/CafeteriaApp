@@ -2,7 +2,6 @@ package com.blossom.admin;
 
 import com.blossom.dao.ReservaDAO;
 
-import jakarta.inject.Inject;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -20,8 +19,7 @@ public class AdminReservasServlet extends HttpServlet {
 
     private static final Set<String> ESTADOS_VALIDOS = Set.of("pendiente", "confirmada", "cancelada");
 
-    @Inject
-    private ReservaDAO reservaDAO;
+    private final ReservaDAO reservaDAO = new ReservaDAO();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)

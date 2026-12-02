@@ -1,6 +1,5 @@
 package com.blossom.security;
 
-import jakarta.json.Json;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.ServletRequest;
@@ -27,6 +26,14 @@ public class CsrfTokenFilter extends HttpFilter {
   protected void doFilter(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
           throws IOException, ServletException {
 
+    String path = request.getRequestURI().substring(request.getContextPath().length());
+
+    /* Los archivos estáticos no necesitan sesión ni token: así no se crea una sesión por cada imagen, css o js. */
+    if (esEstatico(path)) {
+      chain.doFilter(request, response);
+      return;
+    }
+
     HttpSession session = request.getSession(true);
 
     /* Hacemos que la codificación UTF-8 se aplique a todas las peticiones y respuestas, si no hacemos esto, van a haber problemas de acentuación. */
@@ -41,7 +48,6 @@ public class CsrfTokenFilter extends HttpFilter {
     }
     request.setAttribute(SESSION_ATTR, token);
 
-    String path = request.getRequestURI().substring(request.getContextPath().length());
     boolean esLlamadaApi = path.startsWith("/api/");
     boolean esMutacion = "POST".equalsIgnoreCase(request.getMethod())
             || "PUT".equalsIgnoreCase(request.getMethod())
@@ -53,15 +59,17 @@ public class CsrfTokenFilter extends HttpFilter {
         response.setStatus(HttpServletResponse.SC_FORBIDDEN);
         response.setContentType("application/json;charset=UTF-8");
         response.getWriter().write(
-                Json.createObjectBuilder()
-                        .add("ok", false)
-                        .add("mensaje", "Token CSRF inválido o ausente. Recargá la página e intentá de nuevo.")
-                        .build()
-                        .toString());
+                "{\"ok\":false,\"mensaje\":\"Token CSRF inválido o ausente. Recargá la página e intentá de nuevo.\"}");
         return;
       }
     }
 
     chain.doFilter(request, response);
+  }
+
+  private static boolean esEstatico(String path) {
+    return path.startsWith("/css/") || path.startsWith("/js/") || path.startsWith("/img/")
+            || path.startsWith("/images/") || path.startsWith("/uploads/") || path.equals("/favicon.svg")
+            || path.equals("/favicon.ico");
   }
 }

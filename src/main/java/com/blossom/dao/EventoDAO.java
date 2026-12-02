@@ -1,9 +1,8 @@
 package com.blossom.dao;
 
+import com.blossom.datasource.DataSourceProvider;
 import com.blossom.model.Evento;
 
-import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.inject.Inject;
 
 import javax.sql.DataSource;
 import java.sql.Connection;
@@ -16,7 +15,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 // Acá va la conexión a la BD con JDBC puro para los eventos: lectura pública y ABM del panel admin.
-@ApplicationScoped
 public class EventoDAO {
 
     private static final String SELECT_EVENTO = "SELECT e.id, e.titulo, e.descripcion, e.fecha, e.hora, e.cupos, e.imagen, "
@@ -24,8 +22,7 @@ public class EventoDAO {
             + "COALESCE((SELECT COUNT(*) FROM evento_inscripciones i WHERE i.evento_id = e.id AND i.estado = 'espera'), 0) AS en_espera "
             + "FROM eventos e ";
 
-    @Inject
-    private DataSource dataSource;
+    private final DataSource dataSource = DataSourceProvider.get();
 
     public List<Evento> listarTodos() throws SQLException {
         String sql = SELECT_EVENTO + "ORDER BY e.fecha, e.hora";

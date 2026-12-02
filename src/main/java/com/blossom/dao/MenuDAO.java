@@ -1,10 +1,9 @@
 package com.blossom.dao;
 
+import com.blossom.datasource.DataSourceProvider;
 import com.blossom.model.MenuCategoria;
 import com.blossom.model.MenuItem;
 
-import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.inject.Inject;
 
 import javax.sql.DataSource;
 import java.sql.Connection;
@@ -18,11 +17,9 @@ import java.util.List;
 import java.util.Map;
 
 // Acá va la conexión a la BD con JDBC puro para el menú digital: lectura pública agrupada por categoría, y ABM completo (alta, baja, modificación) usado por el panel admin.
-@ApplicationScoped
 public class MenuDAO {
 
-    @Inject
-    private DataSource dataSource;
+    private final DataSource dataSource = DataSourceProvider.get();
 
     public Map<String, List<MenuItem>> listarPorCategoria() throws SQLException {
         String sql = "SELECT c.nombre AS categoria, i.id, i.nombre, i.descripcion, i.precio, i.imagen "

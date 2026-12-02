@@ -1,12 +1,11 @@
 package com.blossom.dao;
 
+import com.blossom.datasource.DataSourceProvider;
 import com.blossom.model.Reserva;
 import com.blossom.util.AgendaConfig;
 import com.blossom.util.AgendaException;
 import com.blossom.util.Codigos;
 
-import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.inject.Inject;
 
 import javax.sql.DataSource;
 import java.sql.Connection;
@@ -26,13 +25,11 @@ import java.util.Map;
 
 // Acá va la conexión a la BD con JDBC puro para la tabla de reservas: alta pública desde la agenda (con control de capacidad),
 // consulta/cancelación por código, y gestión de estado/baja desde el panel admin.
-@ApplicationScoped
 public class ReservaDAO {
 
     private static final String COLUMNAS = "id, codigo, nombre, email, telefono, fecha, hora, personas, mensaje, estado, creado_en";
 
-    @Inject
-    private DataSource dataSource;
+    private final DataSource dataSource = DataSourceProvider.get();
 
     /* Guarda la reserva solo si hay lugar. El control y el INSERT se hacen en una misma transacción, protegida con un lock por día
     (pg_advisory_xact_lock): dos personas que reservan a la vez la última mesa no pueden pasarse de la capacidad. */

@@ -1,8 +1,8 @@
 # Blossom Cafetería — Proyecto Final
 
 Saludos a todos, les doy una cálida bienvenida a mi sitio web de la cafetería Blossom (de Bahía Blanca),
-hecho con Jakarta EE 10 sobre Payara Server y PostgreSQL, 100% orquestado con Docker. Lo bueno de todo esto
-es que **no va a ser necesario instalar java, gradle, payara ni PostgreSQL en tu pc**: gracias a Docker,
+hecho con Jakarta EE 10 (Servlets/JSP) sobre Apache Tomcat 10.1 y PostgreSQL, 100% orquestado con Docker. Lo bueno de todo esto
+es que **no va a ser necesario instalar java, gradle, tomcat ni PostgreSQL en tu pc**: gracias a Docker,
 solo se necesitara la instalacion de docker, que es el que se va a encargar de compilar, levantar el servidor
 de aplicaciones, crear la base de datos y cargarle los datos iniciales.
 
@@ -61,7 +61,7 @@ docker compose down -v
 | Frontend | HTML + CSS + JavaScript vanilla |
 | Build | Gradle (plugin `war`) |
 | Empaquetado | WAR (`ROOT.war`, publicado en la raíz del servidor) |
-| Servidor de aplicaciones | Payara Server (Full Profile) |
+| Servidor de aplicaciones | Apache Tomcat 10.1 (Servlet 6.0 / JSP 3.1) + pool HikariCP |
 | Contenedores | Docker + Docker Compose |
 | Administración de BD | pgAdmin |
 | Seguridad | Token CSRF por sesión, validado en los POST de `/api/*` |

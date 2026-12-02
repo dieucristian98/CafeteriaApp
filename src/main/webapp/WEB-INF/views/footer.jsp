@@ -22,7 +22,7 @@
                 <li><a href="<%= request.getContextPath() %>/menu">Menú</a></li>
                 <li><a href="<%= request.getContextPath() %>/galeria">Galería</a></li>
                 <li><a href="<%= request.getContextPath() %>/eventos">Eventos</a></li>
-                <li><a href="<%= request.getContextPath() %>/contacto">Contacto</a></li>
+                <li><a href="<%= request.getContextPath() %>/contacto">Reservá tu mesa</a></li>
             </ul>
         </div>
 

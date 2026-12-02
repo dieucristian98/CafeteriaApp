@@ -1,12 +1,11 @@
 package com.blossom.dao;
 
+import com.blossom.datasource.DataSourceProvider;
 import com.blossom.model.Inscripcion;
 import com.blossom.util.AgendaConfig;
 import com.blossom.util.AgendaException;
 import com.blossom.util.Codigos;
 
-import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.inject.Inject;
 
 import javax.sql.DataSource;
 import java.sql.Connection;
@@ -20,15 +19,13 @@ import java.util.List;
 
 // Inscripciones a eventos con cupos. Toda operación que toca los cupos corre en una transacción con un lock por evento, y cada vez
 // que se libera lugar (cancelación o baja) se promueve automáticamente a quienes están en lista de espera, en orden de llegada.
-@ApplicationScoped
 public class InscripcionDAO {
 
     private static final String COLUMNAS = "i.id, i.evento_id, e.titulo AS evento_titulo, i.codigo, i.nombre, i.email, "
             + "i.telefono, i.lugares, i.estado, i.creado_en";
     private static final String FROM = " FROM evento_inscripciones i JOIN eventos e ON e.id = i.evento_id ";
 
-    @Inject
-    private DataSource dataSource;
+    private final DataSource dataSource = DataSourceProvider.get();
 
     /* Inscribe a alguien. Si entra en el cupo queda "confirmada"; si no hay lugar (o ya hay gente esperando antes) queda en "espera". */
     public Inscripcion inscribir(int eventoId, String nombre, String email, String telefono, int lugares)

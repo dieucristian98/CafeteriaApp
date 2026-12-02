@@ -16,9 +16,12 @@ repositories {
 }
 
 dependencies {
-    // API de Jakarta EE 10 (la implementación la aporta Payara Server en runtime)
-    compileOnly 'jakarta.platform:jakarta.jakartaee-api:10.0.0'
-    // Driver JDBC de PostgreSQL, empaquetado dentro del WAR (se usa directamente en el código para crear el DataSource, por eso necesita estar también en classpath de compilación).
+    // Servlet 6.0: la implementación la aporta Apache Tomcat 10.1 en runtime
+    compileOnly 'jakarta.servlet:jakarta.servlet-api:6.0.0'
+    // Pool de conexiones (Tomcat no trae uno listo para usar sin configurar JNDI)
+    implementation 'com.zaxxer:HikariCP:5.1.0'
+    implementation 'org.slf4j:slf4j-simple:2.0.13'
+    // Driver JDBC de PostgreSQL, empaquetado dentro del WAR (lo usa el pool de conexiones).
     implementation 'org.postgresql:postgresql:42.7.4'
     // JSTL, empaquetado dentro del WAR para no depender de lo que traiga el servidor
     implementation 'jakarta.servlet.jsp.jstl:jakarta.servlet.jsp.jstl-api:3.0.0'

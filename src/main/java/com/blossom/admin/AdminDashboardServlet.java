@@ -5,7 +5,6 @@ import com.blossom.dao.MenuDAO;
 import com.blossom.dao.ReservaDAO;
 import com.blossom.dao.SuscriptorDAO;
 
-import jakarta.inject.Inject;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -19,14 +18,10 @@ import java.sql.SQLException;
 @WebServlet("/admin")
 public class AdminDashboardServlet extends HttpServlet {
 
-    @Inject
-    private ReservaDAO reservaDAO;
-    @Inject
-    private SuscriptorDAO suscriptorDAO;
-    @Inject
-    private MenuDAO menuDAO;
-    @Inject
-    private EventoDAO eventoDAO;
+    private final ReservaDAO reservaDAO = new ReservaDAO();
+    private final SuscriptorDAO suscriptorDAO = new SuscriptorDAO();
+    private final MenuDAO menuDAO = new MenuDAO();
+    private final EventoDAO eventoDAO = new EventoDAO();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)

@@ -3,7 +3,6 @@ package com.blossom.admin;
 import com.blossom.dao.CierreDAO;
 import com.blossom.util.AgendaConfig;
 
-import jakarta.inject.Inject;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -20,8 +19,7 @@ import java.time.format.DateTimeParseException;
 @WebServlet("/admin/cierres")
 public class AdminCierresServlet extends HttpServlet {
 
-    @Inject
-    private CierreDAO cierreDAO;
+    private final CierreDAO cierreDAO = new CierreDAO();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)

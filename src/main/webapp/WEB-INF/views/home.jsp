@@ -80,8 +80,8 @@
             <h2>Horarios y ubicación</h2>
             <p><strong>Dirección:</strong> Bahía Blanca, Buenos Aires</p>
             <p><strong>Horario:</strong> De Lunes a Sabados de 8:30 a 20:30 hs</p>
-            <p><strong>Contacto rápido:</strong> escribinos por WhatsApp o dejanos tu consulta desde el formulario de contacto.</p>
-            <a class="boton boton-secundario" href="<%= request.getContextPath() %>/contacto">Ir a Contacto</a>
+            <p><strong>Reservas:</strong> elegí el día y el horario que prefieras y confirmá tu mesa en menos de un minuto.</p>
+            <a class="boton boton-secundario" href="<%= request.getContextPath() %>/contacto">Reservá tu mesa</a>
         </div>
         <div class="mapa-embed">
             <iframe

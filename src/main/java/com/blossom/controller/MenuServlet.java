@@ -3,7 +3,6 @@ package com.blossom.controller;
 import com.blossom.dao.MenuDAO;
 import com.blossom.model.MenuItem;
 
-import jakarta.inject.Inject;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -20,8 +19,7 @@ import java.util.Map;
 @WebServlet("/menu")
 public class MenuServlet extends HttpServlet {
 
-    @Inject
-    private MenuDAO menuDAO;
+    private final MenuDAO menuDAO = new MenuDAO();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)

@@ -1,9 +1,8 @@
 package com.blossom.dao;
 
+import com.blossom.datasource.DataSourceProvider;
 import com.blossom.model.Suscriptor;
 
-import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.inject.Inject;
 
 import javax.sql.DataSource;
 import java.sql.Connection;
@@ -14,11 +13,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 // Aca va el acceso a los datos para la tabla newsletter_suscriptores, Para la alta pública desde el footer, y listado/baja desde el panel admin
-@ApplicationScoped
 public class SuscriptorDAO {
 
-    @Inject
-    private DataSource dataSource;
+    private final DataSource dataSource = DataSourceProvider.get();
 
     /* Aca se guarda el email y si ya existe no hace ninguna accion, así no metemos duplicados. */
     public void guardar(String email) throws SQLException {

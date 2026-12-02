@@ -1,9 +1,8 @@
 package com.blossom.dao;
 
+import com.blossom.datasource.DataSourceProvider;
 import com.blossom.model.DiaCerrado;
 
-import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.inject.Inject;
 
 import javax.sql.DataSource;
 import java.sql.Connection;
@@ -18,11 +17,9 @@ import java.util.List;
 import java.util.Map;
 
 // Días en que el local no abre (feriados, vacaciones). La agenda de reservas los muestra como cerrados y no deja reservar.
-@ApplicationScoped
 public class CierreDAO {
 
-    @Inject
-    private DataSource dataSource;
+    private final DataSource dataSource = DataSourceProvider.get();
 
     public Map<LocalDate, String> entre(LocalDate desde, LocalDate hasta) throws SQLException {
         String sql = "SELECT fecha, motivo FROM agenda_cierres WHERE fecha BETWEEN ? AND ?";

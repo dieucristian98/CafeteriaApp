@@ -6,8 +6,6 @@ import com.blossom.model.Reserva;
 import com.blossom.util.AgendaConfig;
 import com.blossom.util.AgendaException;
 
-import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.inject.Inject;
 
 import java.sql.SQLException;
 import java.time.LocalDate;
@@ -20,7 +18,6 @@ import java.util.Map;
 
 /* Lógica de negocio de la agenda de reservas: qué días y qué horarios están disponibles según la cantidad de personas, el horario
 de atención, los cierres y lo que ya está reservado. Las reglas (franjas, capacidad, anticipación) viven en AgendaConfig. */
-@ApplicationScoped
 public class AgendaService {
 
     /* Estados posibles de un día en el calendario. */
@@ -39,11 +36,9 @@ public class AgendaService {
     public record HorariosDia(LocalDate fecha, String estadoDia, String motivo, List<Franja> franjas) {
     }
 
-    @Inject
-    private ReservaDAO reservaDAO;
+    private final ReservaDAO reservaDAO = new ReservaDAO();
 
-    @Inject
-    private CierreDAO cierreDAO;
+    private final CierreDAO cierreDAO = new CierreDAO();
 
     public List<Dia> diasDelMes(YearMonth mes, int personas) throws SQLException {
         LocalDate desde = mes.atDay(1);

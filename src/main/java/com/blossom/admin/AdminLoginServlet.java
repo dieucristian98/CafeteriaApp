@@ -4,7 +4,6 @@ import com.blossom.dao.AdminUsuarioDAO;
 import com.blossom.model.AdminUsuario;
 import com.blossom.security.PasswordUtil;
 
-import jakarta.inject.Inject;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -19,8 +18,7 @@ import java.sql.SQLException;
 @WebServlet("/admin/login")
 public class AdminLoginServlet extends HttpServlet {
 
-    @Inject
-    private AdminUsuarioDAO adminUsuarioDAO;
+    private final AdminUsuarioDAO adminUsuarioDAO = new AdminUsuarioDAO();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)

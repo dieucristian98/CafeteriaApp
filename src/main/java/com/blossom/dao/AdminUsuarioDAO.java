@@ -1,9 +1,8 @@
 package com.blossom.dao;
 
+import com.blossom.datasource.DataSourceProvider;
 import com.blossom.model.AdminUsuario;
 
-import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.inject.Inject;
 
 import javax.sql.DataSource;
 import java.sql.Connection;
@@ -12,11 +11,9 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 // Acceso a datos para los usuarios del panel administrativo
-@ApplicationScoped
 public class AdminUsuarioDAO {
 
-    @Inject
-    private DataSource dataSource;
+    private final DataSource dataSource = DataSourceProvider.get();
 
     public AdminUsuario buscarPorUsuario(String usuario) throws SQLException {
         String sql = "SELECT id, usuario, password_hash FROM admin_usuarios WHERE usuario = ?";

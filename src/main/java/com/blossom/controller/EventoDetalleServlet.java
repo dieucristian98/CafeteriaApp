@@ -3,7 +3,6 @@ package com.blossom.controller;
 import com.blossom.dao.EventoDAO;
 import com.blossom.model.Evento;
 
-import jakarta.inject.Inject;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -18,8 +17,7 @@ import java.sql.SQLException;
 @WebServlet("/eventos/*")
 public class EventoDetalleServlet extends HttpServlet {
 
-    @Inject
-    private EventoDAO eventoDAO;
+    private final EventoDAO eventoDAO = new EventoDAO();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
