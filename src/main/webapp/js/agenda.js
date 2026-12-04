@@ -95,6 +95,30 @@ con inscripción. Usa los helpers que expone main.js en window.Blossom y la API 
         return {confirmada: 'Confirmada', espera: 'En lista de espera', cancelada: 'Cancelada'}[estado] || estado;
     }
 
+    /* "Pase" con QR: al escanearlo en el local se abre el check-in con este código cargado. Suma un sello al Pasaporte Blossom. */
+    function pasePanel(codigo) {
+        if (typeof window.qrcode !== 'function') {
+            return null;
+        }
+        var svg;
+        try {
+            var qr = window.qrcode(0, 'M');
+            qr.addData(B.CTX + '/admin/checkin?codigo=' + encodeURIComponent(codigo));
+            qr.make();
+            svg = qr.createSvgTag({cellSize: 4, margin: 0, scalable: true});
+        } catch (e) {
+            return null;
+        }
+        var caja = h('div', {class: 'pase-qr-img', role: 'img', 'aria-label': 'Código QR de tu reserva ' + codigo});
+        caja.innerHTML = svg; /* SVG generado por la librería a partir del código: no incluye texto del usuario. */
+        return h('div', {class: 'pase-qr'},
+            caja,
+            h('div', {class: 'pase-qr-texto'},
+                h('strong', {text: 'Tu pase'}),
+                h('p', {text: 'Mostrá este QR al llegar al local y sumá un sello a tu Pasaporte Blossom.'}),
+                h('a', {href: B.CTX + '/pasaporte', text: 'Ver mi pasaporte →'})));
+    }
+
     /* =========================================================
        1) RESERVA DE MESA
        ========================================================= */
@@ -398,6 +422,10 @@ con inscripción. Usa los helpers que expone main.js en window.Blossom y la API 
             elOk.appendChild(h('p', {class: 'codigo-reserva'}, 'Tu código: ', h('strong', {text: d.codigo})));
             elOk.appendChild(h('p', {text: capitalizar(fechaLarga(parseISO(d.fecha))) + ' · ' + d.hora + ' hs · '
                 + d.personas + (d.personas === 1 ? ' persona' : ' personas')}));
+            var pase = pasePanel(d.codigo);
+            if (pase) {
+                elOk.appendChild(pase);
+            }
             elOk.appendChild(h('p', {class: 'nota', text: 'Guardá el código: con él y tu email (' + email + ') podés consultar o cancelar tu reserva más abajo.'}));
             elOk.hidden = false;
             elOk.scrollIntoView({behavior: 'smooth', block: 'nearest'});
@@ -478,6 +506,12 @@ con inscripción. Usa los helpers que expone main.js en window.Blossom y la API 
                 h('p', {text: detalle}),
                 h('span', {class: 'badge-estado badge-' + d.estado, text: estado})
             );
+            if (activa && d.estado !== 'espera') {
+                var pase = pasePanel(d.codigo);
+                if (pase) {
+                    tarjeta.appendChild(pase);
+                }
+            }
             if (activa) {
                 tarjeta.appendChild(h('button', {
                     type: 'button',
@@ -557,6 +591,7 @@ con inscripción. Usa los helpers que expone main.js en window.Blossom y la API 
                         h('strong', {text: r.datos.estado === 'espera' ? 'Estás en la lista de espera' : '¡Lugar reservado!'}),
                         h('p', {text: r.datos.mensaje}),
                         h('p', {class: 'codigo-reserva'}, 'Tu código: ', h('strong', {text: r.datos.codigo})),
+                        r.datos.estado === 'espera' ? null : pasePanel(r.datos.codigo),
                         h('p', {class: 'nota', text: 'Con este código y tu email podés consultar o cancelar desde la sección "Mi reserva" de Contacto.'})));
                     if (alTerminar) {
                         alTerminar();

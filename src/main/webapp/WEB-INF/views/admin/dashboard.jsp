@@ -10,6 +10,11 @@
     <p class="mensaje-error">${errorPanel}</p>
 </c:if>
 
+<a class="admin-checkin-cta" href="<%= request.getContextPath() %>/admin/checkin">
+    <span aria-hidden="true">📷</span>
+    <span><strong>Check-in de hoy</strong><small>Registrá la llegada de los clientes y sumales un sello al Pasaporte Blossom.</small></span>
+</a>
+
 <div class="admin-tarjetas">
     <a class="admin-tarjeta" href="<%= request.getContextPath() %>/admin/reservas">
         <span class="admin-tarjeta-numero">${totalReservasProximas}</span>

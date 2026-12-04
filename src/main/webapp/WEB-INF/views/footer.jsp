@@ -22,6 +22,8 @@
                 <li><a href="<%= request.getContextPath() %>/menu">Menú</a></li>
                 <li><a href="<%= request.getContextPath() %>/galeria">Galería</a></li>
                 <li><a href="<%= request.getContextPath() %>/eventos">Eventos</a></li>
+                <li><a href="<%= request.getContextPath() %>/recomendador">¿Qué me pido?</a></li>
+                <li><a href="<%= request.getContextPath() %>/pasaporte">Pasaporte Blossom</a></li>
                 <li><a href="<%= request.getContextPath() %>/contacto">Reservá tu mesa</a></li>
             </ul>
         </div>
@@ -76,7 +78,14 @@
 
 <script src="<%= request.getContextPath() %>/js/main.js"></script>
 <% if (request.getAttribute("usaAgenda") != null) { %>
+<script src="<%= request.getContextPath() %>/js/qrcode.min.js"></script>
 <script src="<%= request.getContextPath() %>/js/agenda.js"></script>
+<% } %>
+<% if (request.getAttribute("usaPasaporte") != null) { %>
+<script src="<%= request.getContextPath() %>/js/pasaporte.js"></script>
+<% } %>
+<% if (request.getAttribute("usaRecomendador") != null) { %>
+<script src="<%= request.getContextPath() %>/js/recomendador.js"></script>
 <% } %>
 </body>
 </html>

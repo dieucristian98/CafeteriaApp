@@ -11,6 +11,12 @@
         <h1>Menú digital</h1>
         <p class="seccion-lead">Nuestra carta organizada por categorías. Pasá el mouse sobre cada producto para verlo mejor.</p>
 
+        <a class="banner-recomendador" href="<%= request.getContextPath() %>/recomendador">
+            <span class="banner-recomendador-icono" aria-hidden="true">✨</span>
+            <span><strong>¿Indeciso? Te armamos un combo</strong><small>Cinco preguntas y te recomendamos qué pedir.</small></span>
+            <span class="banner-recomendador-flecha" aria-hidden="true">→</span>
+        </a>
+
         <div class="menu-collage" aria-hidden="true">
             <img src="<%= request.getContextPath() %>/img/banner-cafes.webp" alt="" loading="lazy">
             <img src="<%= request.getContextPath() %>/img/menu-red-velvet.webp" alt="" loading="lazy">

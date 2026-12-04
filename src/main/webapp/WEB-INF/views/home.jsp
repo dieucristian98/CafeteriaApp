@@ -52,6 +52,32 @@
     </div>
 </section>
 
+<section id="novedades" class="seccion novedades">
+    <div class="container">
+        <h2>Más que un café</h2>
+        <div class="novedades-grid">
+            <a class="novedad-card" href="<%= request.getContextPath() %>/recomendador">
+                <span class="novedad-icono" aria-hidden="true">✨</span>
+                <h3>¿Qué me pido hoy?</h3>
+                <p>Respondé cinco preguntas y armamos un combo de la carta a tu medida: para tomar, para comer y hasta para compartir.</p>
+                <span class="ver-detalle">Armar mi combo →</span>
+            </a>
+            <a class="novedad-card" href="<%= request.getContextPath() %>/pasaporte">
+                <span class="novedad-icono" aria-hidden="true">🌸</span>
+                <h3>Pasaporte Blossom</h3>
+                <p>Cada visita suma un sello. Con 5 sellos, un postre de regalo, y además insignias y niveles para coleccionar.</p>
+                <span class="ver-detalle">Ver mi pasaporte →</span>
+            </a>
+            <a class="novedad-card" href="<%= request.getContextPath() %>/contacto">
+                <span class="novedad-icono" aria-hidden="true">📲</span>
+                <h3>Tu mesa, con QR</h3>
+                <p>Reservá en un minuto y recibí un pase con código QR: lo mostrás al llegar y sumás sello automáticamente.</p>
+                <span class="ver-detalle">Reservar →</span>
+            </a>
+        </div>
+    </div>
+</section>
+
 <section id="menu-destacado" class="seccion menu-destacado">
     <div class="container">
         <h2>Lo más pedido</h2>

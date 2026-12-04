@@ -2132,3 +2132,654 @@ form input:invalid:not(:placeholder-shown) {
         height: 120px;
     }
 }
+
+
+/* =====================================================================
+   Novedades: pase con QR, Pasaporte Blossom, recomendador y check-in
+   ===================================================================== */
+
+/* ---- Pase con QR (confirmaciones y "Mi reserva") ---- */
+.pase-qr {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    margin: 1rem 0;
+    padding: 1rem;
+    background: #fff;
+    border: 1px dashed var(--color-primario);
+    border-radius: var(--radio);
+    text-align: left;
+}
+
+.pase-qr-img {
+    flex: 0 0 128px;
+    width: 128px;
+    height: 128px;
+    padding: 8px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px var(--color-borde);
+}
+
+.pase-qr-img svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.pase-qr-texto p {
+    margin: .2rem 0 .4rem;
+    font-size: .95rem;
+    color: var(--color-texto-suave);
+}
+
+.pase-qr-texto a {
+    font-weight: 600;
+    color: var(--color-primario-oscuro);
+}
+
+@media (max-width: 480px) {
+    .pase-qr {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* ---- Home: bloque de novedades ---- */
+.novedades-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.25rem;
+}
+
+.novedad-card {
+    display: block;
+    padding: 1.6rem;
+    background: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    color: inherit;
+    text-decoration: none;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.novedad-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 36px rgba(90, 58, 30, .16);
+}
+
+.novedad-card p {
+    margin: .4rem 0 1rem;
+    color: var(--color-texto-suave);
+}
+
+.novedad-icono {
+    display: inline-grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    margin-bottom: .6rem;
+    font-size: 1.7rem;
+    background: #fbefe2;
+    border-radius: 50%;
+}
+
+.novedad-card .ver-detalle {
+    color: var(--color-primario-oscuro);
+    font-weight: 600;
+}
+
+/* ---- Menú: banner del recomendador ---- */
+.banner-recomendador {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    max-width: 640px;
+    margin: 1.2rem 0 0;
+    padding: .9rem 1.2rem;
+    background: linear-gradient(120deg, #fbefe2, #fff6ec);
+    border: 1px solid var(--color-acento);
+    border-radius: var(--radio);
+    color: var(--color-primario-oscuro);
+    text-decoration: none;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.banner-recomendador:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sombra);
+}
+
+.banner-recomendador small {
+    display: block;
+    color: var(--color-texto-suave);
+}
+
+.banner-recomendador-icono {
+    font-size: 1.6rem;
+}
+
+.banner-recomendador-flecha {
+    margin-left: auto;
+    font-size: 1.4rem;
+}
+
+/* ---- Pasaporte ---- */
+.pasaporte-layout {
+    display: grid;
+    grid-template-columns: minmax(260px, 380px) 1fr;
+    gap: 2.5rem;
+    align-items: start;
+}
+
+.pasaporte-form {
+    padding: 1.6rem;
+    background: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+
+.pasaporte-form .boton {
+    margin-top: .8rem;
+}
+
+.pasaporte-vacio {
+    display: grid;
+    justify-items: center;
+    gap: .5rem;
+    padding: 2.5rem 1rem;
+    text-align: center;
+    color: var(--color-texto-suave);
+    border: 2px dashed var(--color-borde);
+    border-radius: var(--radio);
+}
+
+.pasaporte-vacio img {
+    opacity: .75;
+}
+
+.pasaporte-tarjeta {
+    padding: 1.8rem;
+    color: #fff;
+    background: linear-gradient(135deg, var(--color-primario-oscuro), var(--color-primario));
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+
+.pasaporte-tarjeta h2 {
+    margin: .1rem 0 .2rem;
+    color: #fff;
+}
+
+.pasaporte-tarjeta .mi-tipo {
+    margin: 0;
+    color: var(--color-acento);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-size: .8rem;
+}
+
+.pasaporte-nivel {
+    margin: 0 0 1.2rem;
+}
+
+.sellos {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: .6rem;
+    margin: 0 0 1.1rem;
+    padding: 0;
+    list-style: none;
+}
+
+.sello {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    font-size: 1.4rem;
+    border: 2px dashed rgba(255, 255, 255, .55);
+    border-radius: 50%;
+    color: rgba(255, 255, 255, .7);
+}
+
+.sello.lleno {
+    color: var(--color-primario-oscuro);
+    background: #fff4e6;
+    border: 2px solid #fff;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, .2);
+    animation: sello-entra .45s ease backwards;
+}
+
+.sello.premio {
+    border-style: solid;
+    border-color: var(--color-acento);
+    filter: grayscale(.9);
+    opacity: .8;
+}
+
+.sello.premio.lleno {
+    filter: none;
+    opacity: 1;
+}
+
+.sello-num {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.sello:nth-child(2) { animation-delay: .08s; }
+.sello:nth-child(3) { animation-delay: .16s; }
+.sello:nth-child(4) { animation-delay: .24s; }
+.sello:nth-child(5) { animation-delay: .32s; }
+.sello:nth-child(6) { animation-delay: .4s; }
+
+@keyframes sello-entra {
+    from { transform: scale(.4) rotate(-25deg); opacity: 0; }
+    to { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sello.lleno { animation: none; }
+}
+
+.pasaporte-premio {
+    margin: 0;
+    padding: .7rem .9rem;
+    background: rgba(255, 255, 255, .15);
+    border-radius: 10px;
+}
+
+.pasaporte-premio.disponible {
+    color: var(--color-primario-oscuro);
+    background: #fff4e6;
+}
+
+.pasaporte-bloque {
+    margin-top: 1.5rem;
+}
+
+.insignias, .visitas {
+    display: grid;
+    gap: .7rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.insignias {
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.insignia, .visitas li {
+    display: flex;
+    gap: .8rem;
+    align-items: center;
+    padding: .7rem .9rem;
+    background: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: 12px;
+}
+
+.insignia {
+    opacity: .55;
+}
+
+.insignia.ganada {
+    opacity: 1;
+    border-color: var(--color-acento);
+    background: #fff9f1;
+}
+
+.insignia-icono, .visita-icono {
+    font-size: 1.4rem;
+    color: var(--color-primario);
+}
+
+.insignia small, .visitas small {
+    display: block;
+    color: var(--color-texto-suave);
+}
+
+@media (max-width: 860px) {
+    .pasaporte-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+}
+
+/* ---- Recomendador ---- */
+.quiz-app {
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.quiz-progreso {
+    height: 8px;
+    background: var(--color-borde);
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.quiz-progreso span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: var(--color-primario);
+    border-radius: 99px;
+    transition: width .35s ease;
+}
+
+.quiz-contador {
+    min-height: 1.4em;
+    margin: .6rem 0 .2rem;
+    color: var(--color-texto-suave);
+    font-size: .95rem;
+}
+
+.quiz-opciones {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: .9rem;
+    margin-top: 1rem;
+}
+
+.quiz-opcion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .4rem;
+    padding: 1.3rem .8rem;
+    font: inherit;
+    font-weight: 600;
+    color: var(--color-primario-oscuro);
+    background: var(--color-superficie);
+    border: 2px solid var(--color-borde);
+    border-radius: var(--radio);
+    cursor: pointer;
+    transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+
+.quiz-opcion:hover, .quiz-opcion:focus-visible, .quiz-opcion.elegida {
+    border-color: var(--color-primario);
+    box-shadow: var(--sombra);
+    transform: translateY(-3px);
+}
+
+.quiz-icono {
+    font-size: 2rem;
+}
+
+.quiz-volver {
+    margin-top: 1.2rem;
+    padding: .4rem 0;
+    font: inherit;
+    color: var(--color-texto-suave);
+    background: none;
+    border: 0;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.quiz-cargando {
+    padding: 2rem 0;
+    text-align: center;
+    color: var(--color-texto-suave);
+}
+
+.combo-platos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+.combo-plato {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    padding-bottom: 1rem;
+    color: inherit;
+    text-decoration: none;
+    background: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    overflow: hidden;
+    animation: combo-entra .4s ease backwards;
+}
+
+.combo-plato:nth-child(2) { animation-delay: .1s; }
+.combo-plato:nth-child(3) { animation-delay: .2s; }
+
+@keyframes combo-entra {
+    from { transform: translateY(14px); opacity: 0; }
+    to { transform: none; opacity: 1; }
+}
+
+.combo-plato img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.combo-plato > *:not(img) {
+    margin-left: 1rem;
+    margin-right: 1rem;
+}
+
+.combo-etiqueta {
+    margin-top: .7rem;
+    color: var(--color-primario);
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.combo-plato small {
+    color: var(--color-texto-suave);
+    line-height: 1.4;
+}
+
+.combo-precio {
+    margin-top: .3rem;
+    font-weight: 700;
+    color: var(--color-primario-oscuro);
+}
+
+.combo-total {
+    font-size: 1.15rem;
+}
+
+.combo-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .7rem;
+}
+
+/* ---- Panel: check-in ---- */
+.admin-checkin-cta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 0 1.5rem;
+    padding: 1rem 1.3rem;
+    color: var(--color-primario-oscuro);
+    background: #fbefe2;
+    border: 1px solid var(--color-acento);
+    border-radius: var(--radio);
+    text-decoration: none;
+}
+
+.admin-checkin-cta > span:first-child {
+    font-size: 1.8rem;
+}
+
+.admin-checkin-cta small {
+    display: block;
+    color: var(--color-texto-suave);
+}
+
+.mensaje-ok-admin, .mensaje-info-admin {
+    margin: 1rem 0;
+    padding: .8rem 1rem;
+    border-radius: 10px;
+}
+
+.mensaje-ok-admin {
+    color: #1f5a2c;
+    background: #e5f4e8;
+    border: 1px solid #b7dfc0;
+}
+
+.mensaje-info-admin {
+    color: #5a4a1f;
+    background: #fbf3d9;
+    border: 1px solid #ead9a0;
+}
+
+.checkin-premio {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .8rem;
+    margin: 1rem 0;
+    padding: 1rem 1.2rem;
+    background: #fff4e6;
+    border: 2px solid var(--color-acento);
+    border-radius: var(--radio);
+}
+
+.checkin-grid {
+    display: grid;
+    grid-template-columns: minmax(280px, 420px) 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.checkin-caja {
+    padding: 1.3rem;
+    background: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+}
+
+.checkin-buscar {
+    flex-direction: row;
+    align-items: center;
+    gap: .6rem;
+    margin-bottom: .8rem;
+}
+
+.checkin-buscar button {
+    margin-top: 0;
+    align-self: auto;
+}
+
+.checkin-accion {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.checkin-accion form {
+    display: inline-flex;
+}
+
+.checkin-accion form button {
+    margin-top: 0;
+}
+
+.checkin-buscar input {
+    flex: 1;
+    min-width: 0;
+    text-transform: uppercase;
+}
+
+.checkin-ficha {
+    margin-top: 1.2rem;
+    padding: 1rem 1.1rem;
+    background: #fff9f1;
+    border: 1px solid var(--color-acento);
+    border-radius: 12px;
+}
+
+.checkin-ficha h3 {
+    margin: .1rem 0 .3rem;
+}
+
+.checkin-video-caja {
+    margin-top: .8rem;
+}
+
+.checkin-video-caja video {
+    display: block;
+    width: 100%;
+    max-height: 320px;
+    margin-bottom: .6rem;
+    background: #000;
+    border-radius: 10px;
+}
+
+.checkin-caja {
+    min-width: 0;
+}
+
+@media (max-width: 860px) {
+    .checkin-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+
+/* ---- Navegación: con 8 enlaces se pasa al menú hamburguesa antes (en pantallas medianas ya no entra en una línea) ---- */
+.nav-principal a {
+    white-space: nowrap;
+}
+
+@media (max-width: 1180px) {
+    .nav-principal ul {
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 1040px) {
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-principal {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--color-fondo);
+        border-bottom: 1px solid var(--color-borde);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height .3s ease;
+    }
+
+    .nav-principal.abierto {
+        max-height: 460px;
+    }
+
+    .nav-principal ul {
+        flex-direction: column;
+        padding: 1rem 1.25rem;
+        gap: .25rem;
+    }
+
+    .nav-principal a {
+        display: block;
+        padding: .75rem .25rem;
+    }
+
+    .nav-principal a.boton-nav {
+        display: inline-block;
+        margin-top: .4rem;
+        padding: .7rem 1.4rem;
+    }
+}

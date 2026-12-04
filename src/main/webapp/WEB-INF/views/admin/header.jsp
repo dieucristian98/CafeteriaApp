@@ -25,6 +25,7 @@
             <a href="<%= ctx %>/admin"              class="<%= uri.endsWith("/admin") ? "activo" : "" %>">Panel</a>
             <a href="<%= ctx %>/admin/menu"          class="<%= uri.endsWith("/admin/menu") ? "activo" : "" %>">Menú</a>
             <a href="<%= ctx %>/admin/eventos"       class="<%= uri.endsWith("/admin/eventos") ? "activo" : "" %>">Eventos</a>
+            <a href="<%= ctx %>/admin/checkin"       class="<%= uri.endsWith("/admin/checkin") ? "activo" : "" %>">Check-in</a>
             <a href="<%= ctx %>/admin/reservas"      class="<%= uri.endsWith("/admin/reservas") ? "activo" : "" %>">Reservas</a>
             <a href="<%= ctx %>/admin/cierres"       class="<%= uri.endsWith("/admin/cierres") ? "activo" : "" %>">Días cerrados</a>
             <a href="<%= ctx %>/admin/suscriptores"  class="<%= uri.endsWith("/admin/suscriptores") ? "activo" : "" %>">Suscriptores</a>

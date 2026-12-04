@@ -166,3 +166,75 @@ INSERT INTO reservas (codigo, nombre, email, telefono, fecha, hora, personas, me
     ('BLS-DEMO02', 'Martín Gómez', 'martin@example.com', '2915550102', CURRENT_DATE + 1 + (EXTRACT(DOW FROM CURRENT_DATE + 1) = 0)::int, '09:30', 12, NULL),
     ('BLS-DEMO03', 'Lucía Pereyra', 'lucia@example.com', NULL, CURRENT_DATE + 1 + (EXTRACT(DOW FROM CURRENT_DATE + 1) = 0)::int, '09:30', 12, 'Reunión de trabajo'),
     ('BLS-DEMO04', 'Sofía Díaz', 'sofia@example.com', '2915550104', CURRENT_DATE + 2 + (EXTRACT(DOW FROM CURRENT_DATE + 2) = 0)::int, '17:30', 2, NULL);
+
+
+-- =====================================================================================================================
+-- Novedades: Pasaporte Blossom (sellos), check-in con QR y recomendador de menú.
+-- Es idempotente: se puede ejecutar más de una vez y NO borra datos. Ejecutalo en la base de Railway (Postgres > Data/Query)
+-- antes de desplegar la nueva versión de la app. (db/init.sql ya incluye este mismo bloque para instalaciones nuevas.)
+-- =====================================================================================================================
+
+-- 1) Asistencia: cuando el local escanea el QR o ingresa el código, se guarda el momento. Cada asistencia = 1 sello.
+ALTER TABLE reservas              ADD COLUMN IF NOT EXISTS asistio_en TIMESTAMP;
+ALTER TABLE evento_inscripciones  ADD COLUMN IF NOT EXISTS asistio_en TIMESTAMP;
+
+CREATE INDEX IF NOT EXISTS idx_reservas_asistio ON reservas (lower(email)) WHERE asistio_en IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_inscripciones_asistio ON evento_inscripciones (lower(email)) WHERE asistio_en IS NOT NULL;
+
+-- 2) Premios del pasaporte ya entregados (cada 5 sellos se gana un postre; acá se registra cuando se canjea).
+CREATE TABLE IF NOT EXISTS pasaporte_canjes (
+    id          SERIAL PRIMARY KEY,
+    email       VARCHAR(150) NOT NULL,
+    creado_en   TIMESTAMP NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_canjes_email ON pasaporte_canjes (lower(email));
+
+-- 3) Etiquetas del menú para el recomendador.
+--    tipo: bebida | comida          momento: manana | tarde | todo       perfil: dulce | salado | neutro
+--    intensidad (bebidas): 0 sin cafeína, 1 suave, 2 normal, 3 bien cargado
+--    porte (comidas): 1 bocadito, 2 porción, 3 contundente              compartir: sirve para compartir
+ALTER TABLE menu_items ADD COLUMN IF NOT EXISTS tipo        VARCHAR(10) NOT NULL DEFAULT 'comida';
+ALTER TABLE menu_items ADD COLUMN IF NOT EXISTS momento     VARCHAR(10) NOT NULL DEFAULT 'todo';
+ALTER TABLE menu_items ADD COLUMN IF NOT EXISTS perfil      VARCHAR(10) NOT NULL DEFAULT 'neutro';
+ALTER TABLE menu_items ADD COLUMN IF NOT EXISTS intensidad  INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE menu_items ADD COLUMN IF NOT EXISTS porte       INTEGER NOT NULL DEFAULT 2;
+ALTER TABLE menu_items ADD COLUMN IF NOT EXISTS compartir   BOOLEAN NOT NULL DEFAULT FALSE;
+
+-- Una bebida sin cafeína, para que el recomendador siempre tenga qué ofrecer.
+INSERT INTO menu_items (categoria_id, nombre, descripcion, precio, imagen, orden)
+SELECT (SELECT id FROM menu_categorias WHERE nombre = 'Cafés'), 'Chocolate caliente',
+       'Cacao intenso con leche vaporizada. Sin cafeína, ideal para las tardes frías.', 3400.00, 'img/menu-chocolate.svg', 4
+WHERE NOT EXISTS (SELECT 1 FROM menu_items WHERE nombre = 'Chocolate caliente')
+  AND EXISTS (SELECT 1 FROM menu_categorias WHERE nombre = 'Cafés');
+
+-- Etiquetas de los productos de la carta original (se aplican por nombre; los productos nuevos que cargues desde el panel
+-- quedan como "comida / todo el día / neutro" y también aparecen en las recomendaciones).
+UPDATE menu_items SET tipo = 'bebida', porte = 1, momento = 'todo',   intensidad = 2 WHERE nombre = 'Latte';
+UPDATE menu_items SET tipo = 'bebida', porte = 1, momento = 'manana', intensidad = 3 WHERE nombre = 'Americano';
+UPDATE menu_items SET tipo = 'bebida', porte = 1, momento = 'todo',   intensidad = 2 WHERE nombre = 'Capuccino';
+UPDATE menu_items SET tipo = 'bebida', porte = 1, momento = 'tarde',  intensidad = 1 WHERE nombre = 'Té con leche';
+UPDATE menu_items SET tipo = 'bebida', porte = 1, momento = 'tarde',  intensidad = 0 WHERE nombre = 'Chocolate caliente';
+
+UPDATE menu_items SET momento = 'manana', perfil = 'salado', porte = 3                  WHERE nombre = 'Tostado casero';
+UPDATE menu_items SET momento = 'manana', perfil = 'salado', porte = 3                  WHERE nombre = 'Tostada de palta';
+UPDATE menu_items SET momento = 'manana', perfil = 'dulce',  porte = 2                  WHERE nombre = 'Bowl de avena';
+UPDATE menu_items SET momento = 'manana', perfil = 'neutro', porte = 3                  WHERE nombre = 'Desayuno completo';
+UPDATE menu_items SET momento = 'todo',   perfil = 'dulce',  porte = 1, compartir = TRUE WHERE nombre = 'Medialunas (x3)';
+UPDATE menu_items SET momento = 'tarde',  perfil = 'dulce',  porte = 2                  WHERE nombre = 'Scones caseros';
+UPDATE menu_items SET momento = 'tarde',  perfil = 'dulce',  porte = 2                  WHERE nombre = 'Roll de canela';
+UPDATE menu_items SET momento = 'tarde',  perfil = 'dulce',  porte = 1                  WHERE nombre = 'Cupcake del día';
+UPDATE menu_items SET momento = 'tarde',  perfil = 'dulce',  porte = 2, compartir = TRUE WHERE nombre = 'Red velvet';
+UPDATE menu_items SET momento = 'tarde',  perfil = 'dulce',  porte = 2, compartir = TRUE WHERE nombre = 'Torta de chocolate';
+UPDATE menu_items SET momento = 'tarde',  perfil = 'dulce',  porte = 2                  WHERE nombre = 'Cheesecake';
+UPDATE menu_items SET momento = 'tarde',  perfil = 'dulce',  porte = 3, compartir = TRUE WHERE nombre = 'Brownie con helado';
+UPDATE menu_items SET momento = 'todo',   perfil = 'dulce',  porte = 1                  WHERE nombre = 'Cookie bar';
+UPDATE menu_items SET momento = 'tarde',  perfil = 'dulce',  porte = 2, compartir = TRUE WHERE nombre = 'Tarta de manzana';
+
+-- Visitas de ejemplo con asistencia ya registrada, para poder probar el Pasaporte desde el principio:
+-- código BLS-DEMO01 + email camila@example.com (4 sellos, a uno del primer premio).
+INSERT INTO reservas (codigo, nombre, email, telefono, fecha, hora, personas, mensaje, asistio_en) VALUES
+    ('BLS-DEMO11', 'Camila Rossi', 'camila@example.com', '2915550101', CURRENT_DATE - 28, '09:30', 2, NULL, (CURRENT_DATE - 28) + TIME '09:35'),
+    ('BLS-DEMO12', 'Camila Rossi', 'camila@example.com', '2915550101', CURRENT_DATE - 19, '17:30', 2, NULL, (CURRENT_DATE - 19) + TIME '17:40'),
+    ('BLS-DEMO13', 'Camila Rossi', 'camila@example.com', '2915550101', CURRENT_DATE - 11, '16:30', 6, 'Cumpleaños', (CURRENT_DATE - 11) + TIME '16:35'),
+    ('BLS-DEMO14', 'Camila Rossi', 'camila@example.com', '2915550101', CURRENT_DATE - 5, '10:30', 1, NULL, (CURRENT_DATE - 5) + TIME '10:30')
+    ON CONFLICT (codigo) DO NOTHING;

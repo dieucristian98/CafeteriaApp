@@ -43,6 +43,8 @@
                 <li><a href="<%= ctx %>/menu"     class="<%= uri.endsWith("/menu") ? "activo" : "" %>">Menú</a></li>
                 <li><a href="<%= ctx %>/galeria"  class="<%= uri.endsWith("/galeria") ? "activo" : "" %>">Galería</a></li>
                 <li><a href="<%= ctx %>/eventos"  class="<%= uri.endsWith("/eventos") ? "activo" : "" %>">Eventos</a></li>
+                <li><a href="<%= ctx %>/recomendador" class="<%= uri.endsWith("/recomendador") ? "activo" : "" %>">¿Qué me pido?</a></li>
+                <li><a href="<%= ctx %>/pasaporte" class="<%= uri.endsWith("/pasaporte") ? "activo" : "" %>">Pasaporte</a></li>
                 <li><a href="<%= ctx %>/contacto" class="boton-nav <%= uri.endsWith("/contacto") ? "activo" : "" %>">Reservar mesa</a></li>
             </ul>
         </nav>

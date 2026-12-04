@@ -53,7 +53,7 @@ docker compose down -v
 |---|---|
 | Framework web | Jakarta EE 10 |
 | Patrón arquitectónico | MVC clásico (Servlets como controladores + JSP como vistas) |
-| API REST | JAX-RS, para `/api/contacto` y `/api/newsletter` |
+| API REST | Servlets en `/api/*` (reservas, eventos, mi-reserva, newsletter, pasaporte, recomendar) con JSON propio |
 | Inyección de dependencias | CDI |
 | Vistas | JSP + JSTL |
 | Base de datos | PostgreSQL |
@@ -103,7 +103,23 @@ sesión.
 - **Mi reserva**: consulta y cancelación con código (`BLS-…` / `EVT-…`) + email.
 - **Panel admin**: cupos y hora en eventos, inscriptos por evento y días cerrados (`/admin/cierres`).
 
-> El esquema de la base cambió (nuevas columnas y tablas). Para recrearla con los datos de ejemplo: `docker compose down -v && docker compose up --build`.
+## Pasaporte Blossom, check-in con QR y recomendador
+
+- **Pase con QR**: al reservar una mesa o anotarse a un evento (y en "Mi reserva") se muestra un QR. Contiene la URL
+  `/admin/checkin?codigo=BLS-XXXXXX`, así que el personal puede escanearlo con la cámara del celular.
+- **Check-in** (`/admin/checkin`, panel admin): muestra a quién corresponde el código y, con un botón, registra la asistencia
+  (solo el mismo día, una vez por reserva). También lista lo que se espera hoy, con un botón "Llegó" por persona, y
+  tiene un botón de cámara para escanear directamente desde la página en los navegadores que soportan `BarcodeDetector`.
+  Registrar la asistencia **suma un sello**.
+- **Pasaporte Blossom** (`/pasaporte`): se abre con el código de una reserva + el email. Muestra los sellos, el nivel
+  (Semilla, Brote, Flor, Jardín), 6 insignias y el historial de visitas. Cada 5 sellos hay un postre gratis, que el
+  personal entrega desde el check-in (queda registrado en `pasaporte_canjes`, con lock por email para no entregarlo dos veces).
+  Los sellos, niveles e insignias se calculan al momento a partir de las asistencias: no hay nada que mantener sincronizado.
+  Las reglas están en `service/PasaporteService.java`.
+- **¿Qué me pido?** (`/recomendador`): quiz de 5 preguntas (momento, dulce/salado, energía, hambre, compañía) que arma un combo
+  con las etiquetas del menú (`tipo`, `momento`, `perfil`, `intensidad`, `porte`, `compartir` en `menu_items`).
+  El puntaje está en `service/RecomendadorService.java`. Los productos nuevos que se carguen desde el panel entran como
+  "comida / todo el día / neutro"; para afinarlos se pueden editar esas columnas en la base.
 
 ## Estructura del proyecto
 
